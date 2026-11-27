@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -77,6 +78,12 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           path: source/_site
+
+      - name: Wait for uploaded website metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT: github-pages-${{ github.run_attempt }}
+        run: node source/scripts/wait-pages-artifact.mjs
 
       - name: Deploy public website
         id: deployment
