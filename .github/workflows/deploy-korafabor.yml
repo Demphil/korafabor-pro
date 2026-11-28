@@ -49,7 +49,7 @@ jobs:
       - name: Run publication checks
         working-directory: source
         run: |
-          node --test scripts/build-public-site.test.cjs scripts/migrate-korafabor.test.cjs scripts/public-match-feed.test.mjs
+          node --test scripts/build-public-site.test.cjs scripts/migrate-korafabor.test.cjs scripts/public-match-feed.test.mjs scripts/feed-failover.test.mjs
 
       - name: Build and brand public site
         working-directory: source
