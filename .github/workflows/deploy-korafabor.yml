@@ -50,6 +50,7 @@ jobs:
         working-directory: source
         run: |
           node --test scripts/build-public-site.test.cjs scripts/migrate-korafabor.test.cjs scripts/public-match-feed.test.mjs scripts/feed-failover.test.mjs
+          node --test scripts/match-ordering.test.mjs scripts/match-refresh.test.cjs scripts/prerender-match-list.test.cjs scripts/match-freshness.test.mjs
 
       - name: Build and brand public site
         working-directory: source
