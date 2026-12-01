@@ -91,3 +91,11 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Notify IndexNow about published URLs
+        working-directory: source
+        env:
+          SITE_URL: https://korafabor.pro
+          INDEXNOW_SITEMAP_PATH: _site/sitemap.xml
+        run: node scripts/submit-indexnow.js
+        continue-on-error: true
